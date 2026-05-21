@@ -1,0 +1,9 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://postgres:5432/bank
+
+bank:
+  services:
+    account: http://account-service:8082
+    ledger: http://ledger-service:8084
+    notification: http://notification-service:8085

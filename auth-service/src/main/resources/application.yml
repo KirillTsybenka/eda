@@ -1,0 +1,29 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: auth-service
+  datasource:
+    url: jdbc:postgresql://localhost:5433/bank
+    username: bank
+    password: bank
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        default_schema: auth
+  flyway:
+    enabled: true
+    schemas: auth
+    default-schema: auth
+    table: flyway_auth_history
+    create-schemas: true
+    baseline-on-migrate: true
+
+bank:
+  jwt:
+    secret: diploma-monolith-jwt-secret-change-in-production-min-32-chars
+    expiration-seconds: 3600
